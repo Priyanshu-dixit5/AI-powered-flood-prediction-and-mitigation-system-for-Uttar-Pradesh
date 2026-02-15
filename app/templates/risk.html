@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Risk Assessment{% endblock %}
+
+{% block content %}
+<div class="page-layout">
+    <div class="page-header">
+        <h2>📊 District Risk Assessment</h2>
+        <p class="page-desc">Comprehensive flood risk analysis with impact assessment and mitigation strategies</p>
+    </div>
+
+    <!-- District Selector -->
+    <div class="selector-bar">
+        <label for="risk-district-select">Select District:</label>
+        <select id="risk-district-select" class="styled-select">
+            <option value="">-- Choose a district --</option>
+        </select>
+        <button class="analyze-btn" id="run-analysis-btn" disabled>
+            <span>🚀</span> Run Full AI Analysis
+        </button>
+    </div>
+
+    <!-- District Details -->
+    <div id="risk-content" style="display:none">
+        <!-- Overview Cards -->
+        <div class="risk-overview-grid">
+            <div class="risk-card primary">
+                <div class="rc-icon">⚡</div>
+                <div class="rc-info">
+                    <div class="rc-value" id="risk-current">--</div>
+                    <div class="rc-label">Current Risk</div>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="rc-icon">🎯</div>
+                <div class="rc-info">
+                    <div class="rc-value" id="risk-monsoon">--</div>
+                    <div class="rc-label">Monsoon Risk</div>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="rc-icon">👥</div>
+                <div class="rc-info">
+                    <div class="rc-value" id="risk-population">--</div>
+                    <div class="rc-label">Population</div>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="rc-icon">📐</div>
+                <div class="rc-info">
+                    <div class="rc-value" id="risk-area">--</div>
+                    <div class="rc-label">Area (km²)</div>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="rc-icon">🌊</div>
+                <div class="rc-info">
+                    <div class="rc-value" id="risk-flood-pct">--</div>
+                    <div class="rc-label">Flood Prone %</div>
+                </div>
+            </div>
+            <div class="risk-card">
+                <div class="rc-icon">⛰️</div>
+                <div class="rc-info">
+                    <div class="rc-value" id="risk-elevation">--</div>
+                    <div class="rc-label">Elevation (m)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Panels Row -->
+        <div class="risk-panels-grid">
+            <!-- Rivers & Cause -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>🏞️ Rivers & Cause</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="detail-section">
+                        <h4>Major Rivers</h4>
+                        <div class="river-tags" id="risk-rivers"></div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Primary Flood Cause</h4>
+                        <p class="cause-text" id="risk-cause">--</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Avg Annual Rainfall</h4>
+                        <p class="stat-highlight" id="risk-rainfall">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Assessment -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>💥 Impact Assessment</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="impact-stats" id="impact-stats">
+                        <div class="impact-stat critical">
+                            <span class="impact-number" id="impact-buildings">--</span>
+                            <span class="impact-label">Buildings Affected</span>
+                        </div>
+                        <div class="impact-stat warning">
+                            <span class="impact-number" id="impact-population">--</span>
+                            <span class="impact-label">People at Risk</span>
+                        </div>
+                        <div class="impact-stat info">
+                            <span class="impact-number" id="impact-damage">--</span>
+                            <span class="impact-label">Est. Damage (₹ Cr)</span>
+                        </div>
+                    </div>
+                    <p class="impact-note">Run AI analysis for detailed impact data</p>
+                </div>
+            </div>
+
+            <!-- Mitigation Strategies -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>🛡️ Mitigation Strategies</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="mitigation-list" id="mitigation-list">
+                        <p class="impact-note">Run AI analysis to get mitigation strategies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Placeholder when no district selected -->
+    <div class="empty-state" id="risk-empty">
+        <div class="empty-icon">🗺️</div>
+        <h3>Select a District</h3>
+        <p>Choose a district from the dropdown above to view its comprehensive risk assessment, impact analysis, and
+            mitigation strategies.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/risk.js"></script>
+{% endblock %}

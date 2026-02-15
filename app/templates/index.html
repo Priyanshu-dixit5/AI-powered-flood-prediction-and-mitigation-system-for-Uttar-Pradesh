@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Left Sidebar: District List -->
+    <aside class="dash-sidebar">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>🔍 Districts</h3>
+                <span class="badge" id="district-count">15</span>
+            </div>
+            <div class="panel-body">
+                <input type="text" id="district-search" class="search-input" placeholder="Search districts..."
+                    autocomplete="off">
+                <div class="district-list" id="district-list"></div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="panel">
+            <div class="panel-header">
+                <h3>📊 Season Overview</h3>
+            </div>
+            <div class="panel-body">
+                <div class="season-card" id="season-card">
+                    <div class="season-name" id="season-name">--</div>
+                    <div class="season-factor">Seasonal Factor: <span id="season-factor-val">--</span></div>
+                </div>
+                <div class="quick-stats">
+                    <div class="quick-stat">
+                        <span class="qs-label">Highest Risk</span>
+                        <span class="qs-value" id="qs-highest">--</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="qs-label">Avg Risk</span>
+                        <span class="qs-value" id="qs-avg">--</span>
+                    </div>
+                    <div class="quick-stat">
+                        <span class="qs-label">Districts Monitored</span>
+                        <span class="qs-value">15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Agents -->
+        <div class="panel">
+            <div class="panel-header">
+                <h3>🤖 CrewAI Agents</h3>
+            </div>
+            <div class="panel-body">
+                <div class="agent-card" id="agent-predictor">
+                    <div class="agent-icon">🌧️</div>
+                    <div class="agent-info">
+                        <span class="agent-name">The Predictor</span>
+                        <span class="agent-role">Hydrological Analyst</span>
+                    </div>
+                    <div class="agent-status idle">Idle</div>
+                </div>
+                <div class="agent-card" id="agent-mapper">
+                    <div class="agent-icon">🗺️</div>
+                    <div class="agent-info">
+                        <span class="agent-name">The Mapper</span>
+                        <span class="agent-role">SAR Image Analyst</span>
+                    </div>
+                    <div class="agent-status idle">Idle</div>
+                </div>
+                <div class="agent-card" id="agent-strategist">
+                    <div class="agent-icon">🛡️</div>
+                    <div class="agent-info">
+                        <span class="agent-name">The Strategist</span>
+                        <span class="agent-role">Mitigation Expert</span>
+                    </div>
+                    <div class="agent-status idle">Idle</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Map Area -->
+    <section class="dash-map-area">
+        <!-- Year Selector Tabs -->
+        <div class="year-selector" id="year-selector">
+            <button class="year-tab" data-year="2023">2023</button>
+            <button class="year-tab" data-year="2024">2024</button>
+            <button class="year-tab active" data-year="2025">2025</button>
+            <button class="year-tab predicted" data-year="2026">🔮 2026 Predicted</button>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <div class="layer-toggles">
+                    <label class="layer-toggle">
+                        <input type="checkbox" id="toggle-districts" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Districts</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" id="toggle-flood" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Flood Zones</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" id="toggle-buildings">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Buildings</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" id="toggle-routes">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">Evacuation</span>
+                    </label>
+                </div>
+            </div>
+            <div class="map-legend">
+                <h4>Risk Level</h4>
+                <div class="legend-item"><span class="legend-color" style="background:#ff0000"></span> Critical</div>
+                <div class="legend-item"><span class="legend-color" style="background:#ff4500"></span> High</div>
+                <div class="legend-item"><span class="legend-color" style="background:#ffd700"></span> Moderate</div>
+                <div class="legend-item"><span class="legend-color" style="background:#00ced1"></span> Minimal</div>
+            </div>
+        </div>
+
+        <!-- Selected District Quick Info -->
+        <div class="dash-district-info hidden" id="dash-district-info">
+            <div class="ddi-header">
+                <h3 id="ddi-name">--</h3>
+                <span class="risk-badge" id="ddi-risk-badge">--</span>
+            </div>
+            <div class="ddi-stats">
+                <span><strong>Risk:</strong> <span id="ddi-risk">--</span></span>
+                <span><strong>Rivers:</strong> <span id="ddi-rivers">--</span></span>
+                <span><strong>Population:</strong> <span id="ddi-pop">--</span></span>
+            </div>
+            <div class="ddi-actions">
+                <a id="ddi-predict-link" href="/predictions" class="btn-link">📈 View Forecast</a>
+                <a id="ddi-risk-link" href="/risk" class="btn-link">📊 Full Analysis</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

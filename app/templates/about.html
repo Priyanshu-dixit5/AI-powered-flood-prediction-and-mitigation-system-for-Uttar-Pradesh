@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="page-layout about-page">
+    <div class="page-header">
+        <h2>ℹ️ About Hydro-Sentinel</h2>
+        <p class="page-desc">AI-powered flood prediction & mitigation system for Uttar Pradesh, India</p>
+    </div>
+
+    <!-- Overview -->
+    <div class="about-section">
+        <h3>🌊 What This Project Does</h3>
+        <div class="about-grid">
+            <div class="about-feature">
+                <div class="af-icon">📊</div>
+                <h4>Real-time Risk Assessment</h4>
+                <p>Seasonal-adjusted flood risk scores reflecting actual current conditions — low risk in dry season,
+                    high during monsoon.</p>
+            </div>
+            <div class="about-feature">
+                <div class="af-icon">📈</div>
+                <h4>7-Day Flood Forecast</h4>
+                <p>Predicts flood probability for the next 7 days using XGBoost ML model with rule-based fallback for
+                    reliability.</p>
+            </div>
+            <div class="about-feature">
+                <div class="af-icon">🗺️</div>
+                <h4>Interactive Map Dashboard</h4>
+                <p>Leaflet.js map with district boundaries, flood zones, evacuation routes, and building impact layers.
+                </p>
+            </div>
+            <div class="about-feature">
+                <div class="af-icon">🤖</div>
+                <h4>Multi-Agent AI Pipeline</h4>
+                <p>Three CrewAI agents: Predictor (rainfall analysis), Mapper (SAR flood detection), Strategist
+                    (mitigation planning).</p>
+            </div>
+            <div class="about-feature">
+                <div class="af-icon">📅</div>
+                <h4>Historical Data</h4>
+                <p>Year-wise flood extent data (2023-2026) with year tab switching for historical comparison.</p>
+            </div>
+            <div class="about-feature">
+                <div class="af-icon">🚨</div>
+                <h4>Dynamic Alerts</h4>
+                <p>Contextual alerts that change based on current season, simulated rainfall, and river level
+                    conditions.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seasonal Risk -->
+    <div class="about-section">
+        <h3>🌤️ Seasonal Risk System</h3>
+        <p>Risk scores are seasonally adjusted based on UP's monsoon cycle:</p>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Season</th>
+                    <th>Months</th>
+                    <th>Factor</th>
+                    <th>Example (Base 95%)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Winter / Dry</td>
+                    <td>Jan-Feb</td>
+                    <td>0.08-0.10</td>
+                    <td>7.6% - 9.5%</td>
+                </tr>
+                <tr>
+                    <td>Pre-Monsoon</td>
+                    <td>Mar-May</td>
+                    <td>0.12-0.25</td>
+                    <td>11.4% - 23.8%</td>
+                </tr>
+                <tr>
+                    <td>Monsoon Onset</td>
+                    <td>Jun</td>
+                    <td>0.60</td>
+                    <td>57.0%</td>
+                </tr>
+                <tr class="highlight">
+                    <td><strong>Peak Monsoon</strong></td>
+                    <td><strong>Jul-Sep</strong></td>
+                    <td><strong>0.90-1.00</strong></td>
+                    <td><strong>85.5% - 95.0%</strong></td>
+                </tr>
+                <tr>
+                    <td>Post-Monsoon</td>
+                    <td>Oct</td>
+                    <td>0.50</td>
+                    <td>47.5%</td>
+                </tr>
+                <tr>
+                    <td>Retreating</td>
+                    <td>Nov-Dec</td>
+                    <td>0.12-0.20</td>
+                    <td>11.4% - 19.0%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Districts -->
+    <div class="about-section">
+        <h3>🗺️ Monitored Districts (15)</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>District</th>
+                    <th>Rivers</th>
+                    <th>Monsoon Risk</th>
+                    <th>Primary Cause</th>
+                </tr>
+            </thead>
+            <tbody id="about-districts">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="about-section">
+        <h3>🔧 Technology Stack</h3>
+        <div class="tech-grid">
+            <div class="tech-item"><strong>Backend:</strong> Flask (Python)</div>
+            <div class="tech-item"><strong>Frontend:</strong> HTML5, CSS3, Vanilla JS</div>
+            <div class="tech-item"><strong>Map:</strong> Leaflet.js</div>
+            <div class="tech-item"><strong>Charts:</strong> Chart.js</div>
+            <div class="tech-item"><strong>ML Model:</strong> XGBoost + Rule-based fallback</div>
+            <div class="tech-item"><strong>AI Agents:</strong> CrewAI (3 agents)</div>
+            <div class="tech-item"><strong>Data:</strong> Copernicus Sentinel-1 SAR, ERA5</div>
+            <div class="tech-item"><strong>SAR Processing:</strong> Otsu thresholding</div>
+        </div>
+    </div>
+
+    <!-- Data Sources -->
+    <div class="about-section">
+        <h3>📝 Data Sources</h3>
+        <ul class="data-sources-list">
+            <li><strong>Sentinel-1 SAR</strong> — C-band synthetic aperture radar for flood extent mapping</li>
+            <li><strong>ERA5 Reanalysis</strong> — European Centre for Medium-Range Weather Forecasts climate data</li>
+            <li><strong>IMD Guidelines</strong> — India Meteorological Department rainfall classification</li>
+            <li><strong>CWC Data</strong> — Central Water Commission river level danger marks</li>
+            <li><strong>NDMA/SDMA Records</strong> — National/State Disaster Management Authority flood records</li>
+        </ul>
+    </div>
+
+    <!-- API Endpoints -->
+    <div class="about-section">
+        <h3>🔌 API Endpoints</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>GET /api/districts</code></td>
+                    <td>All districts with seasonal-adjusted risk</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/district-boundaries</code></td>
+                    <td>GeoJSON boundaries for map</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/flood-data/&lt;district&gt;/&lt;year&gt;</code></td>
+                    <td>Flood extent map for specific year</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/rainfall/&lt;district&gt;</code></td>
+                    <td>Monthly rainfall chart data</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/predictions/&lt;district&gt;</code></td>
+                    <td>7-day flood forecast from today</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/analyze/&lt;district&gt;</code></td>
+                    <td>Full CrewAI pipeline analysis</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/impact/&lt;district&gt;</code></td>
+                    <td>Building impact assessment</td>
+                </tr>
+                <tr>
+                    <td><code>GET /api/alerts</code></td>
+                    <td>Dynamic alerts for all districts</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Populate districts table
+    fetch('/api/districts').then(r => r.json()).then(data => {
+        const tbody = document.getElementById('about-districts');
+        const season = document.getElementById('nav-season');
+        if (season && data.season) season.textContent = data.season;
+
+        tbody.innerHTML = data.districts.map(d => `
+            <tr>
+                <td><strong>${d.name}</strong></td>
+                <td>${d.rivers.join(', ')}</td>
+                <td>${(d.risk_score * 100).toFixed(0)}%</td>
+                <td>${d.primary_cause}</td>
+            </tr>
+        `).join('');
+    });
+</script>
+{% endblock %}

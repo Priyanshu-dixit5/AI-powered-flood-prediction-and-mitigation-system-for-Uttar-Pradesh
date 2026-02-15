@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+
+{% block content %}
+<div class="page-layout">
+    <div class="page-header">
+        <h2>🚨 Active Flood Alerts</h2>
+        <p class="page-desc">Real-time flood risk alerts for all monitored districts with seasonal context</p>
+    </div>
+
+    <!-- Alert Summary Bar -->
+    <div class="alert-summary-bar">
+        <div class="alert-summary-card red">
+            <span class="asc-icon">🔴</span>
+            <div>
+                <div class="asc-count" id="red-count">0</div>
+                <div class="asc-label">RED Alerts</div>
+            </div>
+        </div>
+        <div class="alert-summary-card orange">
+            <span class="asc-icon">🟠</span>
+            <div>
+                <div class="asc-count" id="orange-count">0</div>
+                <div class="asc-label">ORANGE Alerts</div>
+            </div>
+        </div>
+        <div class="alert-summary-card yellow">
+            <span class="asc-icon">🟡</span>
+            <div>
+                <div class="asc-count" id="yellow-count">0</div>
+                <div class="asc-label">YELLOW Alerts</div>
+            </div>
+        </div>
+        <div class="alert-summary-card green">
+            <span class="asc-icon">🟢</span>
+            <div>
+                <div class="asc-count" id="green-count">0</div>
+                <div class="asc-label">GREEN</div>
+            </div>
+        </div>
+        <div class="alert-summary-card season-info">
+            <span class="asc-icon">📅</span>
+            <div>
+                <div class="asc-count" id="alert-season">--</div>
+                <div class="asc-label">Current Season</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Alerts List -->
+    <div class="alerts-full-list" id="alerts-full-list">
+        <div class="loading-text">Loading alerts...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/alerts.js"></script>
+{% endblock %}

@@ -1,0 +1,65 @@
+# ============================================
+# HYDRO-SENTINEL — Git Ignore
+# ============================================
+
+# === SECRETS & CREDENTIALS ===
+.env
+*.env
+.env.*
+!.env.example
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# === Virtual Environment ===
+venv/
+env/
+.venv/
+ENV/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# === OS Files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# === Logs ===
+*.log
+logs/
+
+# === Output (generated at runtime) ===
+output/
+demo/
+
+# === Test Files ===
+test_api.py
+test_output.txt
+
+# === Data (large files, generated) ===
+data/sentinel1/*.npy
+output/models/*.joblib
+output/flood_masks/
+output/predictions/
+output/reports/
+
+# === Misc ===
+*.bak
+*.tmp
+.agent/

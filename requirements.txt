@@ -1,0 +1,45 @@
+# ============================================
+# HYDRO-SENTINEL Dependencies
+# ============================================
+
+# Web Framework
+Flask==3.1.0
+flask-cors==5.0.1
+
+# CrewAI Agent Framework
+crewai==0.108.0
+crewai-tools==0.38.1
+
+# Geospatial Libraries
+rasterio==1.4.3
+geopandas==1.0.1
+shapely==2.0.7
+fiona==1.10.1
+pyproj==3.7.1
+
+# Data Processing
+numpy==2.2.3
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+scikit-image==0.25.1
+
+# Machine Learning
+xgboost==3.0.0
+joblib==1.4.2
+
+# Visualization
+matplotlib==3.10.1
+folium==0.19.5
+
+# Environment & Scheduling
+python-dotenv==1.1.0
+watchdog==6.0.0
+schedule==1.2.2
+apscheduler==3.11.0
+
+# Utilities
+requests==2.32.3
+geojson==3.2.0
+click==8.1.8
+tqdm==4.67.1

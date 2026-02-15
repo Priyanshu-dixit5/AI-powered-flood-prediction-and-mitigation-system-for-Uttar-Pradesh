@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hydro-Sentinel{% endblock %} | Flood Prediction System</title>
+    <meta name="description" content="AI-powered flood prediction and mitigation system for Uttar Pradesh">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">🌊</span>
+            <div class="nav-title">
+                <h1>HYDRO-SENTINEL</h1>
+                <span class="nav-subtitle">Flood Prediction & Mitigation</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+                <span class="nav-icon">🗺️</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="/predictions" class="nav-link {% if active_page == 'predictions' %}active{% endif %}">
+                <span class="nav-icon">📈</span>
+                <span>Predictions</span>
+            </a>
+            <a href="/alerts" class="nav-link {% if active_page == 'alerts' %}active{% endif %}">
+                <span class="nav-icon">🚨</span>
+                <span>Alerts</span>
+            </a>
+            <a href="/risk" class="nav-link {% if active_page == 'risk' %}active{% endif %}">
+                <span class="nav-icon">📊</span>
+                <span>Risk Assessment</span>
+            </a>
+            <a href="/about" class="nav-link {% if active_page == 'about' %}active{% endif %}">
+                <span class="nav-icon">ℹ️</span>
+                <span>About</span>
+            </a>
+        </div>
+        <div class="nav-status">
+            <span class="status-dot active"></span>
+            <span id="nav-season">--</span>
+            <span class="nav-divider">|</span>
+            <span>📍 Uttar Pradesh</span>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span>🌊 Hydro-Sentinel v2.0 | Powered by Copernicus Sentinel-1 & ERA5-Land | CrewAI Multi-Agent
+                System</span>
+            <span>Monitoring 15 Districts in Uttar Pradesh</span>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2 id="loading-title">Running AI Analysis...</h2>
+            <p id="loading-status">Initializing CrewAI pipeline...</p>
+        </div>
+    </div>
+
+    <script>
+        // Particles
+        (function () {
+            const c = document.getElementById('particles');
+            if (!c) return;
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.cssText = `position:absolute;width:${Math.random() * 4 + 1}px;height:${Math.random() * 4 + 1}px;background:rgba(59,130,246,${Math.random() * 0.1 + 0.03});border-radius:50%;left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation:float-particle ${Math.random() * 20 + 15}s infinite linear;`;
+                c.appendChild(p);
+            }
+        })();
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>
